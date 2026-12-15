@@ -1,0 +1,521 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Late Listening to Aeolian Microform Variations</title>
+<meta name="claude:search" content="An eight-slide presentation, Late Listening to Aeolian Microform Variations, that fills the screen and moves with Back and Next. Each step glides down through one tall collage: a watercolour sky overprinted with a typewriter symbol map, a geological cross-section of a dune as the horizon, and bright strata logs sinking to bedrock. Text sits in framed magazine-style insets; one slide has ten tappable dune microforms and a morphing line-plot of each. A floating timer measures the talk against five minutes.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Arimo:ital@0;1&family=Courier+Prime:wght@400;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* A full-viewport presentation, one slide per section of the talk's .md (draft 09.12.2026), in its exact order.
+   The collage is one tall track that glides down a stop per slide: sky and symbol field, the cross-section horizon,
+   strata logs, bedrock. Slides sit on a 1600x900 stage scaled to the viewport. Text blocks: paper inset, thin black frame,
+   plain sans headline with a hanging second line, Times body. A floating timer measures against 5:00. */
+:root{color-scheme:light;--paper:#f3f0e8;--ink:#161616;--coral:#ff5a4a;--sans:'Helvetica Neue',Helvetica,Arimo,Arial,sans-serif;--body:Times,'Times New Roman',Tinos,serif;--mono:'Courier Prime','Courier New',monospace;--glide:1.6s}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;height:100%;overflow:hidden;background:#5d607f}
+body{color:var(--ink);font:17px/1.4 var(--body)}
+a{color:inherit;text-underline-offset:3px}
+button{font:inherit;color:inherit}
+@media (prefers-reduced-motion:reduce){:root{--glide:0s}*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+#track{position:absolute;left:0;right:0;top:0;transition:transform var(--glide) cubic-bezier(.65,0,.25,1);will-change:transform}
+.sky{position:relative;z-index:2;height:220vh;background:#5d607f url(img/neringa-watercolor-1.jpg) 30% 0/cover no-repeat}
+.sym{position:absolute;inset:0 0 6px;margin:0;padding:18px 0 0 14px;font:700 15px/24px var(--mono);color:rgba(22,22,22,.78);white-space:pre;overflow:hidden;pointer-events:none;user-select:none}
+.horizon{position:absolute;left:0;right:0;bottom:calc(-.075 * 100vw * 851 / 2600);z-index:1;aspect-ratio:2600/851;pointer-events:none}
+.horizon img{width:100%;height:100%;display:block;filter:drop-shadow(0 0 2px #fff) drop-shadow(0 0 1px #fff)}
+.core{position:relative;z-index:1;height:420vh;overflow:hidden;background:#6a5a74}
+.bg{position:absolute;left:0;right:0;background-repeat:no-repeat;background-size:cover}
+.bg1{top:0;height:220vh;background-image:url(img/neringa-watercolor-1.jpg);background-position:30% 0;transform:scaleY(-1)}
+.bg1::after{content:"";position:absolute;inset:0;background:linear-gradient(#6a5a74 0%,rgba(106,90,116,0) 45%)}
+.bg2{bottom:0;height:200vh;background-image:url(img/neringa-watercolor-2.jpg);background-position:50% 50%}
+.bg2::before{content:"";position:absolute;inset:0 0 auto;height:30%;background:linear-gradient(#6a5a74,transparent)}
+.sym2{position:absolute;inset:0 0 auto;height:1700px;margin:0;padding:12px 0 0 14px;font:700 15px/24px var(--mono);color:rgba(22,22,22,.7);white-space:pre;overflow:hidden;pointer-events:none;-webkit-mask-image:linear-gradient(transparent,#000 220px,#000 55%,transparent);mask-image:linear-gradient(transparent,#000 220px,#000 55%,transparent)}
+#logs{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+</style>
+<div id="track" aria-hidden="true">
+  <div class="sky" id="sky">
+    <pre class="sym" id="symTop"></pre>
+    <div class="horizon" id="horizon"><img src="img/spit-section.webp" alt=""></div>
+  </div>
+  <div class="core" id="core">
+    <div class="bg bg1"></div><div class="bg bg2"></div>
+    <pre class="sym2" id="symCore"></pre>
+    <svg id="logs"></svg>
+  </div>
+</div>
+
+<style>
+#stage{position:absolute;left:50%;top:50%;width:1600px;height:900px;transform-origin:0 0}
+.slide{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .7s ease,visibility 0s linear .7s}
+.slide.on{opacity:1;visibility:visible;transition:opacity .9s ease .55s,visibility 0s}
+.box{position:absolute;background:var(--paper);border:2px solid var(--ink);padding:20px 24px 22px}
+.box h1,.box h2,.box h3{font-family:var(--sans);font-weight:400;letter-spacing:-.005em;margin:0 0 .45em;padding-left:.6em;text-indent:-.6em}
+.box h1{font-size:58px;line-height:1.03}
+.box h2{font-size:36px;line-height:1.08}
+.box h3{font-size:26px;line-height:1.14}
+.box p{font:21px/1.38 var(--body);margin:0 0 .55em}
+.box p:last-child{margin-bottom:0}
+.small{font:13px/1.3 var(--sans)!important;text-transform:uppercase;letter-spacing:.05em}
+.box .anchor{font-size:28px;line-height:1.3}
+.ph{position:absolute;width:400px;height:533px;object-fit:cover;display:block}
+</style>
+<main id="stage">
+
+  <section class="slide" data-name="Introduction" aria-label="Introduction">
+    <img class="ph" src="img/photos/A.jpg" alt="Photograph: pine forest, colour-shifted" style="left:414px;top:162px">
+    <img class="ph" src="img/photos/F.jpg" alt="Photograph: footprints in wind-rippled sand" style="left:845px;top:162px">
+    <div class="box" style="left:30px;top:60px;width:360px">
+      <h1 style="font-size:52px">Late Listening to Aeolian Microform Variations</h1>
+    </div>
+    <div class="box" style="left:1275px;top:162px;width:300px">
+      <h2>Introduction</h2>
+      <p>This is an associative presentation about forests and sand dunes and wind: listening to the soundscape of the Curonian Spit, in the ecology, geology and history of the region. It’s also about the interventions carried out by the inhabitants of the spit, and about their relationship to the natural environment.</p>
+    </div>
+    <div class="notes" hidden><p>The text on this slide is the full script.</p></div>
+  </section>
+
+<style>
+.w{position:absolute;transform:translate(-50%,-50%);font:13px/1.1 var(--sans);text-transform:uppercase;letter-spacing:.05em;color:var(--ink);background:var(--paper);border:2px solid var(--ink);padding:9px 12px;white-space:nowrap;cursor:pointer;text-align:left}
+.w small{display:block;font-size:11px;letter-spacing:.04em;margin-top:3px;opacity:.75;text-transform:none}
+.w:focus-visible{outline:3px solid var(--paper);outline-offset:3px}
+.w[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.w .n{margin-left:8px}
+.plot{display:block;width:100%;aspect-ratio:3/2;margin:0 0 14px;border-bottom:1px solid var(--ink)}
+.row{display:flex;gap:8px;margin-top:12px}
+.btn{font:13px var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--paper);border:2px solid var(--ink);min-height:40px;padding:0 14px;cursor:pointer;color:var(--ink);display:flex;align-items:center}
+.btn:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+</style>
+  <section class="slide" data-name="Aeolian microform variations" aria-label="Aeolian microform variations">
+    <div class="box" style="left:70px;top:60px;width:720px">
+      <h2>Aeolian microform variations</h2>
+      <p>The primary geodynamic process which shapes the landscape of the spit is windblown sand movement. This movement creates geomorphological shapes that are called Aeolian microform variations. When the wind sculpts the environment, it creates ten variations. They are:</p>
+    </div>
+    <div class="box" style="left:1040px;top:60px;width:490px">
+      <canvas class="plot" id="plot" role="img" aria-label="Line plot of a sand surface that reshapes into the selected microform"></canvas>
+      <div aria-live="polite">
+        <p class="small" id="nowL">Ten variations</p>
+        <h3 id="nowN" style="margin-top:.25em">Tap a microform</h3>
+        <p id="nowD">(Česnulevičius et al., 2017)</p>
+      </div>
+      <div class="row"><span class="btn" id="count">0 of 10</span><button class="btn" id="reset" type="button">Clear</button></div>
+    </div>
+    <div id="words"></div>
+    <div class="notes" hidden><p>The text on this slide is the full script.</p></div>
+  </section>
+
+  <section class="slide" data-name="Variations and movements" aria-label="Variations and movements">
+    <img class="ph" src="img/photos/G.jpg" alt="Photograph: dunes and tussock grass under pink clouds" style="left:32px;top:188px">
+    <div class="box" style="left:470px;top:60px;width:640px">
+      <h2>Variations and movements</h2>
+      <p class="anchor">The process of planting and sculpting the environment, carried out equally by the wind and by the inhabitants of the spit, is a musical process of composition.</p>
+    </div>
+    <div class="box" style="left:1150px;top:60px;width:400px">
+      <h3>How can we define variations?</h3>
+      <p>They are elaborations on a theme.</p>
+    </div>
+    <div class="box" style="left:1150px;top:250px;width:400px">
+      <h3>And what are movements?</h3>
+      <p>They are the principal division of a longer musical work. (Oxford University Press, n.d., sense 1.4.b)</p>
+    </div>
+    <div class="box" style="left:470px;top:470px;width:640px">
+      <p class="anchor">Historical movements shape ecological movements and ecological movements shape musical movements.</p>
+    </div>
+    <div class="notes" hidden>
+        <p>You can see that there’s some overlap between geological terminology and musical terminology, and that these terms refer to musical structures almost as much as they refer to geological activity. My claim here is that the process of planting and sculpting the environment, carried out equally by the wind and by the inhabitants of the spit, is a musical process of composition.</p>
+        <h3>How can we define variations?</h3>
+        <p>They are elaborations on a theme.</p>
+        <h3>And what are movements?</h3>
+        <p>They are the principal division of a longer musical work. Each one has a distinct character. (Oxford University Press, n.d., sense 1.4.b)</p>
+        <p>Within each movement, elaborations respond to this character. When thinking about the Curonian spit, movements are historical formations, and within each historical movement, unique Aeolian elaborations are created by geological and anthropological interventions.</p>
+        <p>In short, historical movements shape ecological movements and ecological movements shape musical movements.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-name="Late listening" aria-label="Late listening">
+    <img class="ph" src="img/photos/E.jpg" alt="Photograph: dune ridge with a rope fence under an orange sky" style="left:29px;top:205px">
+    <img class="ph" src="img/photos/J.jpg" alt="Photograph: driftwood on a pink dune slope" style="left:1170px;top:41px">
+    <div class="box" style="left:455px;top:40px;width:690px">
+      <h2>Late listening</h2>
+      <p class="anchor">A “transdisciplinary organizing concept for putting sound studies research and sound art into a dialogue with critical theory” (Ray, 2025, para. 1).</p>
+    </div>
+    <div class="box" style="left:455px;top:300px;width:690px">
+      <h3>What is late listening to Aeolian microform variations?</h3>
+      <p class="anchor">An attempt to listen to an “impossible testimony.”</p>
+    </div>
+    <div class="box" style="left:455px;top:510px;width:690px">
+      <h3>What makes this form of listening impossible?</h3>
+      <p>“The relation to the non-human and the more-than-human is not a bridge of perfect understanding. It is a negotiation across the limits and gaps of culture, language and modernist scientific knowledge” (Ray, 2025, para. 11).</p>
+    </div>
+    <div class="notes" hidden>
+        <p>As a field recordist in the spit, this conceptual mode of thinking influenced me to employ a listening practice known as late listening, which is a “transdisciplinary organizing concept for putting sound studies research and sound art into a dialogue with critical theory” (Ray, 2025, para. 1).</p>
+        <h3>What is late listening to Aeolian microform variations?</h3>
+        <p>It’s an attempt to listen to an “impossible testimony” in order to carry out “whatever registration of truth may be possible” through listening to and recording the spit.</p>
+        <h3>What makes this form of listening impossible?</h3>
+        <p>“The relation to the non-human and the more-than-human is not a bridge of perfect understanding. It is a negotiation across the limits and gaps of culture, language and modernist scientific knowledge” (Ray, 2025, para. 11).</p>
+        <p>We understand our relationship to nature through the composition of the soundscape of the spit.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-name="The movements" aria-label="The movements">
+    <img class="ph" src="img/photos/I.jpg" alt="Photograph: a branching tree in a pine plantation, colour-shifted" style="left:1116px;top:157px">
+    <div class="box" style="left:70px;top:60px;width:560px">
+      <h2>The movements</h2>
+      <p class="anchor">Here are a few movements to consider:</p>
+    </div>
+    <div class="box" style="left:660px;top:60px;width:430px">
+      <h3>Six to eight thousand years ago</h3>
+      <p>The spit formed between the sea and the lagoon.</p>
+    </div>
+    <div class="box" style="left:660px;top:260px;width:430px">
+      <h3>The Seven Years War, 18th century</h3>
+      <p>Fourteen villages were buried beneath the sand.</p>
+    </div>
+    <div class="box" style="left:660px;top:460px;width:430px">
+      <h3>The 19th century</h3>
+      <p>Planting and dune stabilization.</p>
+    </div>
+    <div class="box" style="left:70px;top:300px;width:560px">
+      <p class="anchor">Planting is a physical act. It’s also an ecological act, regeneration, but it’s also a musical act.</p>
+    </div>
+    <div class="notes" hidden>
+        <p>Here are a few movements to consider:</p>
+        <p>Six to eight thousand years ago, the spit formed between the sea and the lagoon, and a great dune ridge was built up by sand deposits from the wind.</p>
+        <p>During the Seven Years War in the 18th century, intense logging activity decimated the forest ecosystem. Without the forest, the dunes started to move. These shifting, roaming dunes swallowed the built environment. Fourteen villages were buried beneath the sand. The people became nomadic, migrating to avoid the dunes.</p>
+        <p>In the 19th century, a practice of planting and dune stabilization, created vegetation which stabilized the shifting sand dunes.</p>
+        <p>Planting is a physical act. It’s also an ecological act, regeneration, but it’s also a musical act. Planting shapes the landscapes, which becomes the body of a natural instrument. This Aeolian instrument, activated by the wind, becomes the soundscape.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-name="Late listening as premonition" aria-label="Late listening as premonition">
+    <img class="ph" src="img/photos/K.jpg" alt="Photograph: looking up at tall pines against a pink sky" style="left:1232px;top:278px">
+    <div class="box" style="left:90px;top:90px;width:720px">
+      <h2>Late listening as premonition</h2>
+      <p class="anchor">The forest as “an empty and homogeneous tabula rasa that could be rationally domesticated” (Tavares, 2016, paras. 2, 5).</p>
+    </div>
+    <div class="box" style="left:640px;top:470px;width:560px">
+      <p class="anchor">Late listening to the spit now is a form of soothsaying. It’s a premonition of future catastrophe.</p>
+    </div>
+    <div class="notes" hidden>
+        <p>Late listening is a useful practice for field recordists. We come to understand that the cutting and the burning of forests is an inscription of human design onto the landscape and the soundscape, and that our modern conception of the forest is one of an empty and homogeneous tabula rasa that could be rationally domesticated. (Tavares, 2016, paras. 2, 5)</p>
+        <p>Late listening to the spit now is a form of soothsaying. It’s a premonition of future catastrophe. It’s listening to the repercussions of a mental schema that engenders a lack of listening to the environment. And we can witness the witnessing of this destruction by reading a poem written in 1809.</p>
+    </div>
+  </section>
+
+  <section class="slide" data-name="Rhesa, „Carwita’s Gräber“" aria-label="Rhesa, Carwita’s Gräber">
+    <div class="box" style="left:70px;top:40px;width:640px">
+      <h2>Rhesa, „Carwita’s Gräber“</h2>
+      <p style="font-size:19px;line-height:1.4">Here, a mountain of shifting sand—<br>Which forced the tall oaks to bow their heads—<br>Covers the fathers’ tomb on the desolate shore,<br>Where once the reaper’s sickle rang out.<br>No foliage in the rose grove<br>Envelops the deeply buried bones.<br>[...]<br>Where are the songs that once rang out here?<br>Where is the village’s round dance?<br>Where are the shepherds who sang here?<br>Where is the bride in her garland of roses?<br>Alas, deep in the grave’s cramped, cool house—<br>Joy has fallen silent, and the strings have ceased to play.</p>
+      <p style="font-size:17px">— Rhesa (1809a), „Carwita’s Gräber“ [“Carwita’s graves”], p. 87</p>
+      <p style="font-size:17px">(Translations from the German are my own, made with DeepL (DeepL SE, 2026) and revised.)</p>
+    </div>
+    <div class="box" style="left:790px;top:110px;width:600px">
+      <p class="anchor">“Joy has fallen silent, and the strings have ceased to play.”</p>
+    </div>
+    <div class="box" style="left:820px;top:400px;width:660px">
+      <p class="anchor">No “shared symbolic language” between the forest and its inhabitants, but a common interest: “survival” (Ray, 2025, para. 11).</p>
+    </div>
+    <div class="notes" hidden>
+        <p>Here, a mountain of shifting sand—<br>Which forced the tall oaks to bow their heads—<br>Covers the fathers’ tomb on the desolate shore,<br>Where once the reaper’s sickle rang out.<br>No foliage in the rose grove<br>Envelops the deeply buried bones.<br>[...]<br>Where are the songs that once rang out here?<br>Where is the village’s round dance?<br>Where are the shepherds who sang here?<br>Where is the bride in her garland of roses?<br>Alas, deep in the grave’s cramped, cool house—<br>Joy has fallen silent, and the strings have ceased to play.</p>
+        <p>— Rhesa (1809a), „Carwita’s Gräber“ [“Carwita’s graves”], p. 87</p>
+        <p>(Translations from the German are my own, made with DeepL (DeepL SE, 2026) and revised.)</p>
+        <p>Rhesa’s poem is an account of someone who understands environmental catastrophe as a sonic act.</p>
+        <p>He says, “Joy has fallen silent, and the strings have ceased to play.”</p>
+        <p>What’s left after anthropophony is a series of Aeolian microform variations. It is wind blowing across the hollow body of a giant dune. It is wind winding through a grove of creaking pine trees which keep the sand at bay. The poet understands that though there’s no “shared symbolic language” between the forest and its inhabitants, there’s a common interest: “survival” (Ray, 2025, para. 11).</p>
+    </div>
+  </section>
+
+<style>
+.refs{}
+.refs p{font-size:15px!important;line-height:1.32!important;padding-left:2em;text-indent:-2em;break-inside:avoid;margin-bottom:9px!important}
+.refs a{overflow-wrap:anywhere}
+.refs h3{break-after:avoid;margin-top:.6em}
+</style>
+  <section class="slide" data-name="References" aria-label="References">
+    <img class="ph" src="img/photos/L.jpg" alt="Photograph: a backpack with microphones hung in a thinned pine forest" style="left:578px;top:258px">
+    <div class="box" style="left:40px;top:50px;width:510px">
+      <h2>References</h2>
+      <div class="refs">
+        <p>Česnulevičius, A., Morkūnaitė, R., Bautrėnas, A., Bevainis, L., &amp; Ovodas, D. (2017). Intensity of geodynamic processes in the Lithuanian part of the Curonian Spit. <i>Earth System Dynamics, 8</i>(2), 419–428. <a href="https://doi.org/10.5194/esd-8-419-2017">https://doi.org/10.5194/esd-8-419-2017</a></p>
+        <p>DEIMS-SDR. (2020, November 27). <i>Curonian Spit National Park – Lithuania</i> [Site record]. DEIMS-SDR Site and Dataset Registry. <a href="https://deims.org/f1f3bc3b-ae91-4730-aa74-529ae097a0e1">https://deims.org/f1f3bc3b-ae91-4730-aa74-529ae097a0e1</a></p>
+        <p>Oxford University Press. (n.d.). Movement, n. (sense 1.4.b.). In <i>Oxford English dictionary</i>. <a href="https://www.oed.com/dictionary/movement_n">https://www.oed.com/dictionary/movement_n</a></p>
+        <p>Ray, G. (2025, October 7). Late listening: A planetary concept. <i>Witnessing Journal</i>. <a href="https://witnessing.eie.gr/issues/01/gene-ray-late-listening/">https://witnessing.eie.gr/issues/01/gene-ray-late-listening/</a></p>
+        <p>Rhesa, L. J. (1809a). Carwita’s Gräber [Carwita’s graves]. In <i>Prutena, oder preussische Volkslieder und andere vaterländische Dichtungen</i> (pp. 87–89). Heinrich Degen. <a href="https://archive.org/details/10117079bsb">https://archive.org/details/10117079bsb</a></p>
+        <p>Rhesa, L. J. (1809b). Das versunkene Dorf [The sunken village]. In <i>Prutena, oder preussische Volkslieder und andere vaterländische Dichtungen</i> (pp. 45–48). Heinrich Degen. <a href="https://archive.org/details/10117079bsb">https://archive.org/details/10117079bsb</a></p>
+      </div>
+    </div>
+    <div class="box" style="left:1010px;top:50px;width:550px">
+      <div class="refs">
+        <p>Tavares, P. (2016, December). In the forest ruins. <i>e-flux Architecture</i>. <a href="https://www.e-flux.com/architecture/superhumanity/68688/in-the-forest-ruins/">https://www.e-flux.com/architecture/superhumanity/68688/in-the-forest-ruins/</a></p>
+        <p>UNESCO World Heritage Centre. (n.d.). <i>Curonian Spit</i>. Retrieved December 5, 2026, from <a href="https://whc.unesco.org/en/list/994/">https://whc.unesco.org/en/list/994/</a></p>
+        <h3>Translation Tools</h3>
+        <p>Anthropic. (2026). <i>Claude</i> (Opus 5.5 version) [Large language model]. <a href="https://claude.ai">https://claude.ai</a></p>
+        <p>DeepL SE. (2026). <i>DeepL Translator</i> [Computer software]. <a href="https://www.deepl.com/translator">https://www.deepl.com/translator</a></p>
+        <p>Google. (2026). <i>Google Translate</i> [Computer software]. <a href="https://translate.google.com">https://translate.google.com</a></p>
+        <h3>Visual Inspiration</h3>
+        <p>Canadian ancestry in New Hampshire [Choropleth map]. (1977). In D. H. Ahl (Ed.), <i>The best of Creative Computing</i> (Vol. 2). Creative Computing Press. <a href="https://www.flickr.com/photos/walkingsf/8028877666/in/album-72157631633504329/">https://www.flickr.com/photos/walkingsf/8028877666/in/album-72157631633504329/</a></p>
+        <p>People-picture of megalopolis [Computer-drawn graph]. (1976). In D. H. Ahl (Ed.), <i>The best of Creative Computing</i> (Vol. 1, p. 233). Creative Computing Press. <a href="https://www.flickr.com/photos/walkingsf/8028875866/in/album-72157631633504329">https://www.flickr.com/photos/walkingsf/8028875866/in/album-72157631633504329</a></p>
+        <p class="small" style="padding:0;text-indent:0;margin-top:14px!important;text-transform:none;letter-spacing:0">Photographs: Justin Enoch. Watercolours: illustrations for a book of L. Rėza’s work, photo by the organizers, via 15min (Augustaitytė, 2024). Cross-section: adapted from Česnulevičius et al. (2017), Fig. 1, after Bitinas et al. (2002) and Badyukova et al. (2007); CC BY 3.0.</p>
+      </div>
+    </div>
+  </section>
+</main>
+
+<style>
+.ui{position:fixed;z-index:20;display:flex;align-items:center;gap:6px;background:var(--paper);border:2px solid var(--ink);padding:6px;font:12px/1 var(--sans)}
+.ui button{font:12px var(--sans);text-transform:uppercase;letter-spacing:.05em;background:var(--paper);border:2px solid var(--ink);min-height:34px;min-width:44px;padding:0 12px;cursor:pointer}
+.ui button:disabled{opacity:.35;cursor:default}
+.ui button:focus-visible{outline:2px solid var(--ink);outline-offset:2px}
+.nav{right:12px;bottom:12px}
+.nav .where{padding:0 8px;text-transform:uppercase;letter-spacing:.05em;white-space:nowrap;max-width:34vw;overflow:hidden;text-overflow:ellipsis}
+.notesp{right:12px;top:12px;width:min(440px,44vw);max-height:calc(100vh - 90px);flex-direction:column;align-items:stretch;padding:0;gap:0}
+.notesp[hidden]{display:none}
+.notesp .nh{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 8px 8px 14px;border-bottom:2px solid var(--ink);font:12px var(--sans);text-transform:uppercase;letter-spacing:.05em}
+.notesp .nb{overflow:auto;padding:14px 16px 16px;font:17px/1.4 var(--body)}
+.notesp .nb p{margin:0 0 .7em}.notesp .nb h3{font:400 19px/1.2 var(--sans);margin:.2em 0 .4em}
+#notesBtn[aria-pressed=true]{background:var(--ink);color:var(--paper)}
+.timer{left:12px;bottom:12px;flex-direction:column;align-items:stretch;gap:5px;min-width:170px;cursor:grab;touch-action:none}
+.timer .top{display:flex;align-items:baseline;gap:8px}
+.timer .t{font:700 24px/1 var(--mono);letter-spacing:-.02em}
+.timer .of{font:13px var(--mono);opacity:.7}
+.timer .bar{height:5px;border:1px solid var(--ink);position:relative}
+.timer .bar i{position:absolute;left:0;top:0;bottom:0;background:var(--ink);width:0}
+.timer .btns{display:flex;gap:6px}
+.timer.over{background:var(--coral)}
+.timer.over .bar i{background:var(--ink)}
+</style>
+<div class="ui timer" id="timer" aria-label="Presentation timer">
+  <div class="top"><span class="t" id="tm">0:00</span><span class="of">/ 5:00</span></div>
+  <div class="bar"><i id="tbar"></i></div>
+  <div class="btns"><button type="button" id="tgo">Start</button><button type="button" id="treset">Reset</button></div>
+</div>
+<aside class="ui notesp" id="notesp" hidden aria-label="Speaker notes"><div class="nh"><span id="nTitle">Notes</span><button type="button" id="nClose" aria-label="Close notes">Close</button></div><div class="nb" id="nBody"></div></aside>
+<nav class="ui nav" aria-label="Slides">
+  <button type="button" id="notesBtn" aria-pressed="false" title="Speaker notes (N)">Notes</button>
+  <button type="button" id="prev" aria-label="Back">Back</button>
+  <span class="where" id="where" aria-live="polite"></span>
+  <button type="button" id="next" aria-label="Next">Next</button>
+</nav>
+
+<script>
+{
+// ---------- stage scaling
+const stage=document.getElementById('stage');
+const fitStage=()=>{const s=Math.min(innerWidth/1600,innerHeight/900);stage.style.transformOrigin='50% 50%';stage.style.transform=`translate(-50%,-50%) scale(${s})`};
+
+// ---------- slides and the descent through the collage
+const slides=[...document.querySelectorAll('.slide')];
+const track=document.getElementById('track'),sky=document.getElementById('sky'),core=document.getElementById('core');
+const prev=document.getElementById('prev'),next=document.getElementById('next'),where=document.getElementById('where');
+let idx=0;
+const stops=()=>{const H=innerHeight,S=sky.offsetHeight,T=S+core.offsetHeight;
+  return [0,.62*H,S-1.55*H,S-.92*H,S-.08*H,S+1.05*H,S+2.1*H,T-H].map(v=>Math.max(0,Math.min(T-H,v)))};
+const show=(i,instant)=>{
+  idx=Math.max(0,Math.min(slides.length-1,i));
+  slides.forEach((s,k)=>{const on=k===idx;s.classList.toggle('on',on);s.toggleAttribute('inert',!on)});
+  if(instant)track.style.transition='none';
+  track.style.transform=`translateY(${-stops()[idx]}px)`;
+  if(instant){track.offsetHeight;track.style.transition=''}
+  prev.disabled=idx===0;next.disabled=idx===slides.length-1;
+  where.textContent=`${idx+1} / ${slides.length} · ${slides[idx].dataset.name}`;
+  fillNotes();
+  try{history.replaceState(null,'',`#s${idx+1}`)}catch(e){}
+};
+prev.addEventListener('click',()=>show(idx-1));
+next.addEventListener('click',()=>show(idx+1));
+addEventListener('keydown',e=>{
+  if(e.target.closest('input,textarea'))return;
+  if(['ArrowRight','ArrowDown','PageDown',' '].includes(e.key)){e.preventDefault();show(idx+1)}
+  else if(['ArrowLeft','ArrowUp','PageUp'].includes(e.key)){e.preventDefault();show(idx-1)}
+  else if(e.key==='Home')show(0);else if(e.key==='End')show(slides.length-1);
+  else if(e.key==='t'||e.key==='T')toggleTimer();
+  else if(e.key==='n'||e.key==='N')toggleNotes();
+});
+addEventListener('hashchange',()=>{const m=location.hash.match(/^#s(\d+)$/);if(m)show(+m[1]-1)});
+
+// ---------- speaker notes (N)
+const notesp=document.getElementById('notesp'),nBody=document.getElementById('nBody'),nTitle=document.getElementById('nTitle'),notesBtn=document.getElementById('notesBtn');
+function fillNotes(){const n=slides[idx].querySelector('.notes');nTitle.textContent=`Notes · ${idx+1} / ${slides.length}`;nBody.innerHTML=n?n.innerHTML:'<p>No notes for this slide.</p>';nBody.scrollTop=0}
+function toggleNotes(force){const on=typeof force==='boolean'?force:notesp.hidden;notesp.hidden=!on;notesBtn.setAttribute('aria-pressed',on);try{localStorage.setItem('ll-notes',on?'1':'0')}catch(e){}}
+notesBtn.addEventListener('click',()=>toggleNotes());document.getElementById('nClose').addEventListener('click',()=>toggleNotes(false));
+try{if(localStorage.getItem('ll-notes')==='1')toggleNotes(true)}catch(e){}
+
+// ---------- the ten microforms (slide 2)
+const W=[
+ {t:'Depressions',p:'p. 422',x:150,y:545},
+ {t:'Hummocks',p:'p. 422',x:430,y:610},
+ {t:'Gullies',p:'pp. 422, 426',x:640,y:520},
+ {t:'Deflation mini-gullies',p:'p. 424',x:310,y:680},
+ {t:'Ridges',p:'p. 422',x:850,y:600},
+ {t:'Small ridges',p:'pp. 424, 426',x:1280,y:650},
+ {t:'Scarps',p:'pp. 424, 426',x:1470,y:725,d:'Up to 2 m high with slopes up to 40°'},
+ {t:'Potholes',p:'pp. 424, 426',x:590,y:745},
+ {t:'Accumulative steps',p:'pp. 424, 426',x:820,y:765},
+ {t:'Rolls',p:'pp. 424, 426',x:1060,y:700}
+];
+const box=document.getElementById('words'),nowL=document.getElementById('nowL'),nowN=document.getElementById('nowN'),nowD=document.getElementById('nowD'),count=document.getElementById('count');
+const CITE='(Česnulevičius et al., 2017)';
+box.innerHTML=W.map((w,i)=>`<button class="w" type="button" data-i="${i}" style="left:${w.x}px;top:${w.y}px" aria-pressed="false">${w.t}<small>${w.p}</small></button>`).join('');
+const btns=[...box.querySelectorAll('.w')];
+let heard=[],amp=W.map(()=>0),target=W.map(()=>0);
+
+// ---------- symbol fields
+const preTop=document.getElementById('symTop'),preCore=document.getElementById('symCore'),hz=document.getElementById('horizon');
+let cw=15;const ch=24;
+const measure=()=>{const s=document.createElement('span');s.textContent='0'.repeat(40);s.style.cssText='position:absolute;visibility:hidden;white-space:pre;font:700 15px/24px "Courier Prime","Courier New",monospace';document.body.appendChild(s);cw=s.getBoundingClientRect().width/40;s.remove()};
+// where each label sits on the sky when slide 2 is showing
+const wordPos=()=>{const sr=sky.getBoundingClientRect();return btns.map(b=>{const r=b.getBoundingClientRect();return {x:(r.left+r.width/2-sr.left)/sr.width,y:(r.top+r.height/2-sr.top)/sr.height}})};
+let POS=null;
+const paintTop=()=>{
+  const Wd=sky.offsetWidth,Hd=sky.offsetHeight,cols=Math.floor((Wd-14)/cw/1.9),rows=Math.floor(Hd/ch);
+  const ar=Wd/Hd,dune={x:.6,y:(hz.offsetTop+hz.offsetHeight*.12)/Hd};let out='';
+  for(let y=0;y<rows;y++){
+    for(let x=0;x<cols;x++){
+      const u=(x+.5)/cols,v=(y+.5)/rows;
+      const dx=(u-dune.x)*ar*.75,dy=(v-dune.y)*1.1*ar/1.6;
+      let h=Math.max(0,.95-Math.sqrt(dx*dx+dy*dy)*2.3);
+      if(POS)for(let i=0;i<W.length;i++){if(amp[i]<.01)continue;const ex=(u-POS[i].x)*ar,ey=v-POS[i].y;h+=amp[i]*Math.exp(-(ex*ex+ey*ey)/(.012/ar*1.6))}
+      out+=(h<.22?'.':h<.45?'0':h<.7?'X':'/')+' ';
+    }
+    out+='\n';
+  }
+  preTop.textContent=out;
+};
+const paintCore=()=>{
+  const wd=core.offsetWidth,cols=Math.floor((wd-14)/cw/1.9),rows=Math.floor(1700/ch);let out='';
+  for(let y=0;y<rows;y++){for(let x=0;x<cols;x++){const u=x/cols,v=y/rows;const h=.55+.45*Math.sin(v*9+Math.sin(u*5)*1.4)*Math.cos(u*3.2-v*2)-v*.35;out+=(h<.3?'.':h<.62?'0':'X')+' '}out+='\n'}
+  preCore.textContent=out;
+};
+let anim=0;
+const tick=()=>{let moving=false;for(let i=0;i<W.length;i++){const d=target[i]-amp[i];if(Math.abs(d)>.005){amp[i]+=d*.12;moving=true}else amp[i]=target[i]}paintTop();anim=moving?requestAnimationFrame(tick):0};
+const kick=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches){amp=target.slice();paintTop();return}if(!anim)anim=requestAnimationFrame(tick)};
+const render=()=>{
+  btns.forEach((b,i)=>{const k=heard.indexOf(i);b.setAttribute('aria-pressed',k>-1);b.innerHTML=W[i].t+(k>-1?`<span class="n">${String(k+1).padStart(2,'0')}</span>`:'')+`<small>${W[i].p}</small>`});
+  target=W.map((_,i)=>heard.includes(i)?(i===heard[heard.length-1]?1:.6):0);
+  count.textContent=`${heard.length} of 10`;
+  if(heard.length){const w=W[heard[heard.length-1]];nowL.textContent=w.p;nowN.textContent=w.t;nowD.textContent=(w.d?w.d+' ':'')+CITE}
+  else{nowL.textContent='Ten variations';nowN.textContent='Tap a microform';nowD.textContent=CITE}
+  morphTo(heard.length?heard[heard.length-1]:-1);
+  kick();
+};
+box.addEventListener('click',e=>{const b=e.target.closest('.w');if(!b)return;POS=wordPos();const i=+b.dataset.i;const k=heard.indexOf(i);if(k>-1)heard.splice(k,1);else heard.push(i);render()});
+document.getElementById('reset').addEventListener('click',()=>{heard=[];render()});
+
+// ---- microform plot: a height field drawn as stacked profile lines (hidden lines removed), morphing between forms
+const cv=document.getElementById('plot'),cx=cv.getContext('2d');
+const NR=32,NC=110,H0=.14;
+const g=(u,v,a,b,ru,rv)=>Math.exp(-((u-a)**2/ru+(v-b)**2/rv));
+const sig=x=>1/(1+Math.exp(-x));
+const FORMS=[
+ (u,v)=>H0-.13*g(u,v,.42,.48,.035,.07)-.07*g(u,v,.8,.25,.006,.01),                                   // depressions
+ (u,v)=>H0+.36*g(u,v,.3,.62,.004,.006)+.28*g(u,v,.55,.35,.003,.005)+.42*g(u,v,.7,.7,.005,.008)+.22*g(u,v,.18,.25,.003,.004)+.3*g(u,v,.86,.4,.003,.005), // hummocks
+ (u,v)=>{const c=.5+.08*Math.sin(v*5);const d=Math.abs(u-c);return H0+.16-.24*Math.exp(-(Math.max(0,d-.02)**2)/.0025)}, // gullies
+ (u,v)=>{let h=H0+.06;for(const c of [.18,.34,.5,.66,.82])h-=.07*Math.exp(-((u-c-.03*Math.sin(v*6+c*9))**2)/.0004);return h}, // deflation mini-gullies
+ (u,v)=>{let h=H0;for(const [c,w,a] of [[.33,.22,.3],[.72,.18,.24]]){const x=u-c-.04*Math.sin(v*4);const t=x<0?1+x/w:1-x/(w*.3);h+=a*Math.max(0,t)**1.4}return h}, // ridges
+ (u,v)=>{const p=.085,x=((u+.04*Math.sin(v*5))/p)%1;return H0+.07*(x<.75?x/.75:(1-x)/.25)}, // small ridges
+ (u,v)=>{const c=.48+.06*Math.sin(v*4.5+1);return H0+.26*sig((u-c)*55)+.03*(u-c>0?u-c:0)}, // scarps
+ (u,v)=>H0-.12*g(u,v,.3,.62,.016,.006)-.14*g(u,v,.62,.3,.02,.007)-.09*g(u,v,.8,.74,.008,.004),          // potholes
+ (u,v)=>{const s=u*5+.15*Math.sin(v*5);const f=Math.floor(s),r=s-f;return H0+.06*(f+sig((r-.85)*40))}, // accumulative steps
+ (u,v)=>{let h=H0;for(const [c,w,a] of [[.22,.12,.3],[.52,.11,.24],[.8,.09,.18]]){const x=(u-c-.03*Math.sin(v*3))/w;h+=a*Math.max(0,1-x*x)**.55}return h} // rolls
+];
+const field=f=>{const a=new Float32Array(NR*NC);for(let r=0;r<NR;r++)for(let c=0;c<NC;c++)a[r*NC+c]=f?f(c/(NC-1),r/(NR-1)):H0;return a};
+const FIELDS=FORMS.map(field),FLAT=field(null);
+let cur=FLAT.slice(),from=FLAT,to=FLAT,t0=0,mor=0;
+const PAPER=getComputedStyle(document.documentElement).getPropertyValue('--paper').trim()||'#f3f0e8';
+const plot=()=>{
+  const dpr=Math.min(2,devicePixelRatio||1),w=cv.clientWidth,h=cv.clientHeight;
+  if(cv.width!==Math.round(w*dpr)){cv.width=Math.round(w*dpr);cv.height=Math.round(h*dpr)}
+  cx.setTransform(dpr,0,0,dpr,0,0);cx.clearRect(0,0,w,h);
+  const P=(u,v,z)=>[w*(.2+u*.74-v*.17),h*(.47-u*.15+v*.48-z*.5)];
+  cx.lineJoin='round';
+  for(let r=0;r<NR;r++){
+    const v=r/(NR-1),pts=[];
+    for(let c=0;c<NC;c++)pts.push(P(c/(NC-1),v,cur[r*NC+c]));
+    // paper fill down to the ground hides the rows behind
+    cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));
+    for(let c=NC-1;c>=0;c--){const q=P(c/(NC-1),v,-.4);cx.lineTo(q[0],q[1])}
+    cx.closePath();cx.fillStyle=PAPER;cx.fill();
+    cx.beginPath();pts.forEach((p,i)=>i?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1]));
+    cx.strokeStyle='#161616';cx.lineWidth=1;cx.stroke();
+    // dashed strokes on level ground, staggered row to row
+    cx.lineWidth=2.4;cx.beginPath();
+    for(let c=(r*2)%8;c<NC-2;c+=8){const a=cur[r*NC+c],b=cur[r*NC+c+2],n=r?cur[(r-1)*NC+c]:a;if(Math.abs(a-b)<.004&&Math.abs(a-n)<.006){cx.moveTo(pts[c][0],pts[c][1]);cx.lineTo(pts[c+2][0],pts[c+2][1])}}
+    cx.stroke();
+  }
+  // the slab's edges
+  cx.lineWidth=1;cx.beginPath();
+  for(let r=0;r<NR;r++){const p=P(0,r/(NR-1),cur[r*NC]);r?cx.lineTo(p[0],p[1]):cx.moveTo(p[0],p[1])}
+  cx.moveTo(...P(1,0,cur[NC-1]));for(let r=1;r<NR;r++)cx.lineTo(...P(1,r/(NR-1),cur[r*NC+NC-1]));
+  cx.stroke();
+};
+const ease=x=>x<.5?4*x*x*x:1-(-2*x+2)**3/2;
+const step=t=>{const k=Math.min(1,(t-t0)/1000),e=ease(k);for(let i=0;i<cur.length;i++)cur[i]=from[i]+(to[i]-from[i])*e;plot();mor=k<1?requestAnimationFrame(step):0};
+let shown=-2;
+function morphTo(i){
+  if(i===shown)return;shown=i;
+  from=cur.slice();to=i<0?FLAT:FIELDS[i];
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){cur=to.slice();plot();return}
+  cancelAnimationFrame(mor);t0=performance.now();mor=requestAnimationFrame(step);
+}
+new ResizeObserver(plot).observe(cv);
+
+
+// ---------- strata logs
+const logs=document.getElementById('logs');
+const PAL=['#dbf492','#dbf492','#5db006','#2ed09f','#87dbda','#694cf1','#0abde7','#ff5a4a','#f4f17a','#c9ccc9','#949b96','#5f6567','#4a4d4f','#c9ccc9','#949b96'];
+const drawLogs=()=>{
+  const W0=core.clientWidth,H=core.clientHeight;
+  logs.setAttribute('viewBox',`0 0 ${W0} ${H}`);
+  let s=1809;const rnd=()=>{s|=0;s=s+0x6D2B79F5|0;let t=Math.imul(s^s>>>15,1|s);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296};
+  const n=W0<820?5:9,gap=W0/n;let g='';
+  for(let k=0;k<n;k++){
+    const cx=gap*(k+.5)+(rnd()-.5)*gap*.2,bw=Math.max(26,gap*(.34+rnd()*.16));
+    let y=60+rnd()*40,carry=PAL[0];
+    while(y<H){
+      if(rnd()<.06){y+=20+rnd()*90;continue}
+      const th=rnd()<.15?60+rnd()*160:4+rnd()*38;
+      const c=rnd()<.6?PAL[Math.floor(rnd()*PAL.length)]:carry;carry=c;
+      const bulge=rnd()<.2?(rnd()-.3)*bw*.5:0,w=bw+bulge,x=cx-w/2+(rnd()-.5)*4;
+      g+=`<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${w.toFixed(1)}" height="${th.toFixed(1)}" fill="${c}"/>`;
+      if(rnd()<.18)g+=`<rect x="${x.toFixed(1)}" y="${(y+th*rnd()).toFixed(1)}" width="${w.toFixed(1)}" height="2" fill="${rnd()<.5?'#ff5a4a':'#694cf1'}"/>`;
+      if(rnd()<.07)g+=`<rect x="${(x+w+5).toFixed(1)}" y="${y.toFixed(1)}" width="${(8+rnd()*14).toFixed(1)}" height="${(10+rnd()*40).toFixed(1)}" fill="#1b1b1b"/>`;
+      if(rnd()<.05)g+=`<rect x="${(x-rnd()*20-12).toFixed(1)}" y="${y.toFixed(1)}" width="${(6+rnd()*8).toFixed(1)}" height="${(40+rnd()*140).toFixed(1)}" fill="${rnd()<.5?'#1b1b1b':'#c9ccc9'}"/>`;
+      if(rnd()<.06)g+=`<line x1="${(x-30).toFixed(1)}" x2="${(x+w+30).toFixed(1)}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#1b1b1b" stroke-width="1"/>`;
+      y+=th;
+    }
+  }
+  logs.innerHTML=g;
+};
+
+// ---------- timer (counts up against 5:00; survives a reload)
+const tEl=document.getElementById('timer'),tm=document.getElementById('tm'),tbar=document.getElementById('tbar'),tgo=document.getElementById('tgo');
+const LIMIT=300;let acc=0,start=0,iv=0;
+const load=()=>{try{const o=JSON.parse(localStorage.getItem('ll-timer')||'{}');acc=o.acc||0;start=o.start||0}catch(e){}};
+const save=()=>{try{localStorage.setItem('ll-timer',JSON.stringify({acc,start}))}catch(e){}};
+const elapsed=()=>acc+(start?(Date.now()-start)/1000:0);
+const fmt=s=>{s=Math.floor(s);return `${Math.floor(s/60)}:${String(s%60).padStart(2,'0')}`};
+const drawT=()=>{const e=elapsed();const over=e>LIMIT;tm.textContent=over?`+${fmt(e-LIMIT)}`:fmt(e);tbar.style.width=Math.min(100,e/LIMIT*100)+'%';tEl.classList.toggle('over',over);tgo.textContent=start?'Pause':(e>0?'Resume':'Start')};
+function toggleTimer(){if(start){acc=elapsed();start=0;clearInterval(iv)}else{start=Date.now();iv=setInterval(drawT,250)}save();drawT()}
+tgo.addEventListener('click',toggleTimer);
+document.getElementById('treset').addEventListener('click',()=>{acc=0;start=0;clearInterval(iv);save();drawT()});
+load();if(start)iv=setInterval(drawT,250);drawT();
+// drag the timer anywhere
+{let d=null;tEl.addEventListener('pointerdown',e=>{if(e.target.closest('button'))return;const r=tEl.getBoundingClientRect();d={dx:e.clientX-r.left,dy:e.clientY-r.top};tEl.setPointerCapture(e.pointerId)});
+ tEl.addEventListener('pointermove',e=>{if(!d)return;tEl.style.left=Math.max(0,Math.min(innerWidth-tEl.offsetWidth,e.clientX-d.dx))+'px';tEl.style.top=Math.max(0,Math.min(innerHeight-tEl.offsetHeight,e.clientY-d.dy))+'px';tEl.style.bottom='auto'});
+ tEl.addEventListener('pointerup',()=>{d=null})}
+
+// ---------- layout
+const all=()=>{fitStage();measure();paintTop();paintCore();drawLogs();show(idx,true)};
+addEventListener('resize',()=>{clearTimeout(window._rz);window._rz=setTimeout(all,120)});
+const m=location.hash.match(/^#s(\d+)$/);if(m)idx=+m[1]-1;
+all();render();
+if(document.fonts)document.fonts.ready.then(()=>{measure();paintTop();paintCore()});
+}
+</script>
+</body>
+</html>
